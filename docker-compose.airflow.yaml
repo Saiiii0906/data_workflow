@@ -29,3 +29,27 @@ services:
     <<: *pipeline-common
   airflow-triggerer:
     <<: *pipeline-common
+  airflow-dag-processor:
+    <<: *pipeline-common
+    command: dag-processor
+    user: "${AIRFLOW_UID:-50000}:0"
+    restart: always
+    environment:
+      AIRFLOW__CORE__EXECUTOR: CeleryExecutor
+      AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql://airflow:airflow@postgres/airflow
+      AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      PYTHONPATH: /opt/airflow/src
+      DATA_DIR: /opt/airflow/data
+      OUTPUT_DIR: /opt/airflow/output
+      CUSTOMER_DB_PATH: /opt/airflow/data/customers.db
+      ORDER_DB_PATH: /opt/airflow/data/orders.db
+      PIPELINE_TIMEZONE: Asia/Kolkata
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
