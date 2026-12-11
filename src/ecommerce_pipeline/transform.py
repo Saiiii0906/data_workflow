@@ -65,7 +65,7 @@ def _forecast_revenue(
     ordered = daily_df.sort_values("order_date").reset_index(drop=True)
     dates = pd.to_datetime(ordered["order_date"])
     ordered["day_index"] = np.arange(len(ordered), dtype=float)
-    dow = dates.dt.dayofweek.to_numpy(dtype=float)
+    dow = dates.dt.day_of_week.to_numpy(dtype=float)
     ordered["dow_sin"] = np.sin(2.0 * np.pi * dow / 7.0)
     ordered["dow_cos"] = np.cos(2.0 * np.pi * dow / 7.0)
     ordered["rolling_3d_lag"] = (

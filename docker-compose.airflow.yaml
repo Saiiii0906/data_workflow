@@ -1,0 +1,31 @@
+# Docker Compose override for running this pipeline inside ~/airflow-docker
+# Usage from ~/airflow-docker (after placing or referencing this project):
+#   docker compose -f docker-compose.yaml -f /Users/srisaikiranktambalkar/Desktop/Mine/projects/Data_workflow/docker-compose.airflow.yaml up -d --build
+
+x-pipeline-common: &pipeline-common
+  build:
+    context: /Users/srisaikiranktambalkar/Desktop/Mine/projects/Data_workflow
+    dockerfile: Dockerfile
+  environment:
+    PYTHONPATH: /opt/airflow/src
+    DATA_DIR: /opt/airflow/data
+    OUTPUT_DIR: /opt/airflow/output
+    CUSTOMER_DB_PATH: /opt/airflow/data/customers.db
+    ORDER_DB_PATH: /opt/airflow/data/orders.db
+    PIPELINE_TIMEZONE: Asia/Kolkata
+  volumes:
+    - /Users/srisaikiranktambalkar/Desktop/Mine/projects/Data_workflow/dags:/opt/airflow/dags
+    - /Users/srisaikiranktambalkar/Desktop/Mine/projects/Data_workflow/src:/opt/airflow/src
+    - /Users/srisaikiranktambalkar/Desktop/Mine/projects/Data_workflow/sql:/opt/airflow/sql
+    - /Users/srisaikiranktambalkar/Desktop/Mine/projects/Data_workflow/data:/opt/airflow/data
+    - /Users/srisaikiranktambalkar/Desktop/Mine/projects/Data_workflow/output:/opt/airflow/output
+
+services:
+  airflow-apiserver:
+    <<: *pipeline-common
+  airflow-scheduler:
+    <<: *pipeline-common
+  airflow-worker:
+    <<: *pipeline-common
+  airflow-triggerer:
+    <<: *pipeline-common
