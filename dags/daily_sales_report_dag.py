@@ -9,7 +9,7 @@ from pathlib import Path
 
 from airflow.sdk import dag, task
 
-# Ensure `ecommerce_pipeline` is importable inside Airflow Docker (/opt/airflow/src)
+# Ensure ecommerce_pipeline is importable inside Airflow Docker (/opt/airflow/src)
 # as well as when parsed directly from the repository root.
 _CANDIDATE_SRC_DIRS = [
     Path(__file__).resolve().parents[1] / "src",
