@@ -10,9 +10,8 @@ __pycache__/
 credentials.json
 *.json.key
 
-# Generated runtime data & outputs (keep folder structure if needed)
-data/*.db
-data/staging/
+# Generated runtime data & outputs
+data/
 output/
 logs/
 *.eml
