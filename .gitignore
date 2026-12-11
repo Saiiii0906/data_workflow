@@ -1,0 +1,23 @@
+# Python environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local environment secrets
+.env
+credentials.json
+*.json.key
+
+# Generated runtime data & outputs (keep folder structure if needed)
+data/*.db
+data/staging/
+output/
+logs/
+*.eml
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
